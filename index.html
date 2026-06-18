@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Sameer Tiwari — Backend Technical Lead</title>
+<title>Sameer Tiwari — Engineering Manager & Technical Lead</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -15,8 +15,8 @@
   --border:#1A1F2E;
   --border2:#242B3D;
   --accent:#C8FF00;
-  --accent-dim:rgba(200,255,0,0.08);
-  --accent-glow:rgba(200,255,0,0.15);
+  --accent-dim:rgba(200,255,0,0.07);
+  --accent-glow:rgba(200,255,0,0.12);
   --blue:#4D9EFF;
   --text:#E8EDF5;
   --muted:#6B7A99;
@@ -27,18 +27,16 @@
 }
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--font);overflow-x:hidden;line-height:1.6}
-
-/* ── SCROLLBAR ── */
 ::-webkit-scrollbar{width:4px}
 ::-webkit-scrollbar-track{background:var(--bg)}
 ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
 
-/* ── NAV ── */
+/* NAV */
 nav{
   position:fixed;top:0;left:0;right:0;z-index:200;
   display:flex;align-items:center;justify-content:space-between;
   padding:0 3rem;height:64px;
-  background:rgba(8,10,15,0.7);
+  background:rgba(8,10,15,0.75);
   backdrop-filter:blur(20px);
   border-bottom:1px solid var(--border);
 }
@@ -66,134 +64,114 @@ nav{
 }
 .nav-cta:hover{opacity:0.85}
 
-/* ── TICKER ── */
+/* TICKER */
 .ticker-wrap{
-  background:var(--accent);
-  overflow:hidden;white-space:nowrap;
-  padding:0.45rem 0;
+  background:var(--accent);overflow:hidden;
+  white-space:nowrap;padding:0.42rem 0;
   margin-top:64px;
 }
 .ticker-track{
   display:inline-block;
-  animation:ticker 30s linear infinite;
+  animation:ticker 34s linear infinite;
 }
 .ticker-track span{
-  font-family:var(--mono);font-size:0.7rem;
-  font-weight:500;color:#080A0F;
-  letter-spacing:0.08em;text-transform:uppercase;
-  padding:0 2.5rem;
+  font-family:var(--mono);font-size:0.68rem;
+  font-weight:600;color:#080A0F;
+  letter-spacing:0.09em;text-transform:uppercase;
+  padding:0 2.2rem;
 }
-.ticker-track span::after{content:'·';padding-left:2.5rem;opacity:0.4}
+.ticker-track span::after{content:'·';padding-left:2.2rem;opacity:0.35}
 @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
-/* ── HERO ── */
+/* HERO */
 #hero{
-  min-height:calc(100vh - 84px);
-  display:grid;
-  grid-template-columns:340px 1fr;
-  gap:0;
+  min-height:calc(100vh - 88px);
+  display:grid;grid-template-columns:360px 1fr;
   position:relative;overflow:hidden;
 }
 .hero-photo-col{
-  position:relative;
-  background:var(--bg2);
-  border-right:1px solid var(--border);
-  overflow:hidden;
+  position:relative;background:var(--bg2);
+  border-right:1px solid var(--border);overflow:hidden;
 }
 .hero-photo-col img{
   width:100%;height:100%;
   object-fit:cover;object-position:top center;
-  display:block;
-  filter:grayscale(20%) contrast(1.05);
+  display:block;filter:grayscale(15%) contrast(1.04);
 }
 .hero-photo-overlay{
   position:absolute;inset:0;
-  background:linear-gradient(to right, transparent 60%, var(--bg) 100%),
-             linear-gradient(to top, var(--bg) 0%, transparent 30%);
+  background:linear-gradient(to right,transparent 55%,var(--bg) 100%),
+             linear-gradient(to top,var(--bg) 0%,transparent 25%);
 }
 .hero-text-col{
-  display:flex;flex-direction:column;justify-content:center;
-  padding:4rem 4rem 4rem 5rem;
+  display:flex;flex-direction:column;
+  justify-content:center;
+  padding:4rem 4.5rem 4rem 5rem;
   position:relative;
 }
-.hero-noise{
-  position:absolute;inset:0;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events:none;opacity:0.5;
-}
 .hero-status{
-  display:inline-flex;align-items:center;gap:0.5rem;
-  font-family:var(--mono);font-size:0.72rem;
-  color:var(--muted);letter-spacing:0.1em;
-  text-transform:uppercase;margin-bottom:2rem;
+  display:inline-flex;align-items:center;gap:0.55rem;
+  font-family:var(--mono);font-size:0.7rem;
+  color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;
+  margin-bottom:2rem;
 }
 .status-dot{
   width:7px;height:7px;border-radius:50%;
-  background:var(--accent);
-  box-shadow:0 0 8px var(--accent);
+  background:var(--accent);box-shadow:0 0 8px var(--accent);
   animation:pulse 2s ease-in-out infinite;
 }
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.45;transform:scale(0.75)}}
+
 .hero-name{
   font-family:var(--display);
-  font-size:clamp(3.5rem,6vw,6rem);
-  font-weight:800;
-  letter-spacing:-0.03em;
-  line-height:0.95;
-  margin-bottom:1.2rem;
-  color:var(--text);
+  font-size:clamp(3.2rem,5.5vw,5.5rem);
+  font-weight:800;letter-spacing:-0.03em;
+  line-height:0.95;margin-bottom:1rem;color:var(--text);
 }
 .hero-name em{font-style:normal;color:var(--accent)}
+
 .hero-role{
-  font-family:var(--mono);
-  font-size:0.85rem;
-  color:var(--muted2);
-  letter-spacing:0.12em;
-  text-transform:uppercase;
-  margin-bottom:2rem;
+  font-family:var(--mono);font-size:0.82rem;
+  color:var(--muted2);letter-spacing:0.14em;
+  text-transform:uppercase;margin-bottom:2rem;
   display:flex;align-items:center;gap:1rem;
 }
 .hero-role::before{
   content:'';display:block;
-  width:40px;height:1px;background:var(--accent);
+  width:36px;height:1px;background:var(--accent);
 }
+
 .hero-tagline{
-  font-size:1.1rem;color:var(--muted2);
-  line-height:1.75;max-width:480px;
-  margin-bottom:3rem;
+  font-size:1.05rem;color:var(--muted2);
+  line-height:1.8;max-width:500px;
+  margin-bottom:2.5rem;
   border-left:2px solid var(--border2);
   padding-left:1.25rem;
 }
-.hero-stats{
-  display:grid;grid-template-columns:repeat(4,auto);
-  gap:0;width:fit-content;
-  border:1px solid var(--border2);
-  border-radius:6px;overflow:hidden;
-  margin-bottom:3rem;
+
+/* Hero pills — replacing hard stats */
+.hero-pills{
+  display:flex;flex-wrap:wrap;gap:0.6rem;
+  margin-bottom:2.8rem;
 }
-.stat{
-  padding:1rem 1.5rem;
-  border-right:1px solid var(--border2);
-  text-align:center;
+.h-pill{
+  font-family:var(--mono);font-size:0.7rem;
+  letter-spacing:0.07em;
+  padding:0.4rem 0.9rem;border-radius:20px;
+  border:1px solid var(--border2);color:var(--muted2);
+  background:rgba(255,255,255,0.02);
 }
-.stat:last-child{border-right:none}
-.stat-n{
-  font-family:var(--display);
-  font-size:1.8rem;font-weight:800;
-  color:var(--text);line-height:1;
+.h-pill.accent{
+  border-color:rgba(200,255,0,0.3);
+  color:var(--accent);
+  background:rgba(200,255,0,0.05);
 }
-.stat-n span{color:var(--accent)}
-.stat-l{
-  font-family:var(--mono);
-  font-size:0.62rem;color:var(--muted);
-  letter-spacing:0.1em;text-transform:uppercase;
-  margin-top:0.3rem;
-}
+
 .hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
 .btn-acc{
   background:var(--accent);color:#080A0F;
   padding:0.8rem 2rem;border-radius:4px;
-  font-family:var(--mono);font-size:0.78rem;
+  font-family:var(--mono);font-size:0.76rem;
   font-weight:600;letter-spacing:0.08em;
   text-transform:uppercase;text-decoration:none;
   transition:opacity 0.2s;
@@ -202,13 +180,13 @@ nav{
 .btn-ghost{
   border:1px solid var(--border2);color:var(--muted2);
   padding:0.8rem 2rem;border-radius:4px;
-  font-family:var(--mono);font-size:0.78rem;
+  font-family:var(--mono);font-size:0.76rem;
   letter-spacing:0.08em;text-transform:uppercase;
   text-decoration:none;transition:border-color 0.2s,color 0.2s;
 }
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
 
-/* ── SECTIONS ── */
+/* SECTIONS */
 .section{padding:6rem 3rem;max-width:1100px;margin:0 auto}
 .sec-header{
   display:flex;align-items:baseline;gap:1.5rem;
@@ -222,264 +200,230 @@ nav{
 }
 .sec-title{
   font-family:var(--display);
-  font-size:clamp(1.8rem,4vw,2.8rem);
-  font-weight:700;letter-spacing:-0.02em;
-  color:var(--text);
+  font-size:clamp(1.8rem,4vw,2.6rem);
+  font-weight:700;letter-spacing:-0.02em;color:var(--text);
 }
 .sec-sub{
   margin-left:auto;font-family:var(--mono);
-  font-size:0.7rem;color:var(--muted);
-  letter-spacing:0.1em;text-transform:uppercase;
-  align-self:center;
+  font-size:0.68rem;color:var(--muted);
+  letter-spacing:0.1em;text-transform:uppercase;align-self:center;
 }
 
-/* ── ABOUT ── */
+/* ABOUT */
 .about-grid{
-  display:grid;grid-template-columns:1fr 380px;
+  display:grid;grid-template-columns:1fr 360px;
   gap:4rem;align-items:start;
 }
 .about-body p{
   color:var(--muted2);line-height:1.85;
-  margin-bottom:1.1rem;font-size:0.97rem;
+  margin-bottom:1.1rem;font-size:0.96rem;
 }
-.about-aside{}
 .info-block{
   background:var(--bg2);border:1px solid var(--border);
-  border-radius:8px;overflow:hidden;
-  margin-bottom:1.2rem;
+  border-radius:8px;overflow:hidden;margin-bottom:1.2rem;
 }
 .info-block-head{
-  padding:0.6rem 1.2rem;
-  background:var(--bg3);
+  padding:0.55rem 1.2rem;background:var(--bg3);
   border-bottom:1px solid var(--border);
-  font-family:var(--mono);font-size:0.65rem;
+  font-family:var(--mono);font-size:0.63rem;
   color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;
 }
 .info-row{
   display:flex;align-items:center;
   padding:0.65rem 1.2rem;
-  border-bottom:1px solid var(--border);
-  gap:1rem;
+  border-bottom:1px solid var(--border);gap:1rem;
 }
 .info-row:last-child{border-bottom:none}
 .info-key{
-  font-family:var(--mono);font-size:0.72rem;
+  font-family:var(--mono);font-size:0.7rem;
   color:var(--muted);min-width:80px;
 }
-.info-val{font-size:0.85rem;color:var(--text)}
+.info-val{font-size:0.84rem;color:var(--text)}
 .info-val a{color:var(--accent);text-decoration:none}
 
-/* ── SKILLS ── */
-.skills-outer{display:flex;flex-direction:column;gap:1px;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+/* VALUE PROPS — replaces raw stats */
+.value-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1rem;margin-top:2.5rem;
+}
+.value-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:8px;padding:1.4rem 1.5rem;
+  transition:border-color 0.2s;
+}
+.value-card:hover{border-color:rgba(200,255,0,0.2)}
+.value-icon{font-size:1.2rem;margin-bottom:0.6rem}
+.value-title{
+  font-family:var(--display);font-size:0.9rem;
+  font-weight:700;color:var(--text);margin-bottom:0.4rem;
+}
+.value-desc{font-size:0.8rem;color:var(--muted2);line-height:1.65}
+
+/* SKILLS */
+.skills-outer{
+  display:flex;flex-direction:column;gap:1px;
+  border:1px solid var(--border);border-radius:8px;overflow:hidden;
+}
 .skill-row{
-  display:grid;grid-template-columns:200px 1fr;
-  background:var(--bg2);
-  transition:background 0.2s;
+  display:grid;grid-template-columns:190px 1fr;
+  background:var(--bg2);transition:background 0.2s;
 }
 .skill-row:hover{background:var(--bg3)}
-.skill-row + .skill-row{border-top:1px solid var(--border)}
+.skill-row+.skill-row{border-top:1px solid var(--border)}
 .skill-cat{
-  padding:1.2rem 1.5rem;
+  padding:1.15rem 1.5rem;
   border-right:1px solid var(--border);
-  font-family:var(--mono);font-size:0.7rem;
+  font-family:var(--mono);font-size:0.68rem;
   color:var(--muted);letter-spacing:0.1em;
-  text-transform:uppercase;
-  display:flex;align-items:center;
+  text-transform:uppercase;display:flex;align-items:center;
 }
 .skill-tags{
-  padding:1.2rem 1.5rem;
-  display:flex;flex-wrap:wrap;gap:0.4rem;
-  align-items:center;
+  padding:1.15rem 1.5rem;
+  display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;
 }
 .tag{
-  font-family:var(--mono);font-size:0.72rem;
+  font-family:var(--mono);font-size:0.7rem;
   color:var(--muted2);
   background:rgba(255,255,255,0.03);
   border:1px solid var(--border2);
-  padding:0.2rem 0.6rem;border-radius:3px;
-  transition:color 0.2s,border-color 0.2s,background 0.2s;
-  cursor:default;
+  padding:0.2rem 0.55rem;border-radius:3px;
+  transition:color 0.2s,border-color 0.2s,background 0.2s;cursor:default;
 }
 .tag:hover{
   color:var(--accent);
-  border-color:rgba(200,255,0,0.3);
-  background:rgba(200,255,0,0.05);
+  border-color:rgba(200,255,0,0.25);
+  background:rgba(200,255,0,0.04);
 }
 
-/* ── EXPERIENCE ── */
+/* EXPERIENCE */
 .exp-list{display:flex;flex-direction:column;gap:0}
 .exp-item{
-  display:grid;grid-template-columns:180px 1fr;
-  gap:0;
-  border:1px solid var(--border);
-  border-bottom:none;
-  background:var(--bg2);
-  transition:background 0.2s;
-  position:relative;
+  display:grid;grid-template-columns:190px 1fr;
+  border:1px solid var(--border);border-bottom:none;
+  background:var(--bg2);transition:background 0.2s;
 }
 .exp-item:first-child{border-radius:8px 8px 0 0}
 .exp-item:last-child{border-bottom:1px solid var(--border);border-radius:0 0 8px 8px}
 .exp-item:hover{background:var(--bg3)}
 .exp-left{
-  padding:1.8rem 1.5rem;
+  padding:1.8rem 1.4rem;
   border-right:1px solid var(--border);
   display:flex;flex-direction:column;gap:0.3rem;
 }
 .exp-period{
-  font-family:var(--mono);font-size:0.68rem;
-  color:var(--accent);letter-spacing:0.08em;
-  line-height:1.4;
+  font-family:var(--mono);font-size:0.67rem;
+  color:var(--accent);letter-spacing:0.07em;line-height:1.5;
 }
 .exp-co{
   font-family:var(--display);font-size:0.9rem;
-  font-weight:700;color:var(--text);
-  margin-top:0.3rem;
+  font-weight:700;color:var(--text);margin-top:0.35rem;
 }
 .exp-co-badge{
-  display:inline-block;
-  font-family:var(--mono);font-size:0.6rem;
-  padding:0.15rem 0.4rem;border-radius:2px;
-  margin-top:0.3rem;letter-spacing:0.06em;
-  text-transform:uppercase;
+  display:inline-block;font-family:var(--mono);font-size:0.58rem;
+  padding:0.12rem 0.4rem;border-radius:2px;
+  margin-top:0.3rem;letter-spacing:0.06em;text-transform:uppercase;
 }
-.badge-fintech{background:rgba(77,158,255,0.12);color:#4D9EFF;border:1px solid rgba(77,158,255,0.2)}
-.badge-retail{background:rgba(200,255,0,0.08);color:var(--accent);border:1px solid rgba(200,255,0,0.15)}
-.badge-supply{background:rgba(255,160,50,0.1);color:#FFA032;border:1px solid rgba(255,160,50,0.2)}
-.badge-health{background:rgba(80,220,130,0.1);color:#50DC82;border:1px solid rgba(80,220,130,0.2)}
-.badge-bank{background:rgba(160,130,255,0.1);color:#A082FF;border:1px solid rgba(160,130,255,0.2)}
-.badge-ent{background:rgba(255,100,100,0.1);color:#FF6464;border:1px solid rgba(255,100,100,0.2)}
+.badge-fintech{background:rgba(77,158,255,0.1);color:#4D9EFF;border:1px solid rgba(77,158,255,0.18)}
+.badge-retail{background:rgba(200,255,0,0.07);color:var(--accent);border:1px solid rgba(200,255,0,0.14)}
+.badge-supply{background:rgba(255,160,50,0.08);color:#FFA032;border:1px solid rgba(255,160,50,0.18)}
+.badge-health{background:rgba(80,220,130,0.08);color:#50DC82;border:1px solid rgba(80,220,130,0.18)}
+.badge-bank{background:rgba(160,130,255,0.08);color:#A082FF;border:1px solid rgba(160,130,255,0.18)}
+.badge-ent{background:rgba(255,100,100,0.08);color:#FF6464;border:1px solid rgba(255,100,100,0.18)}
 .exp-right{padding:1.8rem 2rem}
 .exp-role{
-  font-family:var(--display);font-size:1.05rem;
-  font-weight:700;color:var(--text);
-  margin-bottom:0.8rem;
+  font-family:var(--display);font-size:1rem;
+  font-weight:700;color:var(--text);margin-bottom:0.75rem;
 }
 .exp-pts{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
 .exp-pts li{
-  font-size:0.875rem;color:var(--muted2);
+  font-size:0.865rem;color:var(--muted2);
   line-height:1.7;display:flex;gap:0.7rem;
 }
 .exp-pts li::before{
   content:'▸';color:var(--accent);
-  font-size:0.65rem;margin-top:0.35rem;
-  flex-shrink:0;
+  font-size:0.62rem;margin-top:0.36rem;flex-shrink:0;
 }
 
-/* ── PROJECTS ── */
+/* PROJECTS */
 .projects-grid{
   display:grid;grid-template-columns:repeat(3,1fr);
   gap:1px;background:var(--border);
   border:1px solid var(--border);border-radius:8px;overflow:hidden;
 }
 .proj-card{
-  background:var(--bg2);
-  padding:2rem;position:relative;
-  transition:background 0.25s;
-  overflow:hidden;
+  background:var(--bg2);padding:2rem;
+  position:relative;transition:background 0.25s;overflow:hidden;
 }
 .proj-card:hover{background:var(--bg3)}
 .proj-card::after{
-  content:'';
-  position:absolute;top:0;left:0;right:0;height:2px;
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
   background:var(--accent);
   transform:scaleX(0);transform-origin:left;
   transition:transform 0.3s ease;
 }
 .proj-card:hover::after{transform:scaleX(1)}
 .proj-num{
-  font-family:var(--mono);font-size:0.65rem;
-  color:var(--muted);letter-spacing:0.1em;
-  margin-bottom:1rem;
+  font-family:var(--mono);font-size:0.63rem;
+  color:var(--muted);letter-spacing:0.1em;margin-bottom:0.9rem;
 }
 .proj-name{
-  font-family:var(--display);font-size:1rem;
+  font-family:var(--display);font-size:0.98rem;
   font-weight:700;color:var(--text);
-  margin-bottom:0.3rem;line-height:1.3;
+  margin-bottom:0.25rem;line-height:1.3;
 }
 .proj-domain{
-  font-family:var(--mono);font-size:0.65rem;
+  font-family:var(--mono);font-size:0.63rem;
   color:var(--muted);letter-spacing:0.08em;
-  text-transform:uppercase;margin-bottom:0.9rem;
+  text-transform:uppercase;margin-bottom:0.85rem;
 }
-.proj-desc{
-  font-size:0.83rem;color:var(--muted2);
-  line-height:1.7;margin-bottom:1.2rem;
-}
+.proj-desc{font-size:0.83rem;color:var(--muted2);line-height:1.7;margin-bottom:1.1rem}
 .proj-stack{display:flex;flex-wrap:wrap;gap:0.3rem}
 .stag{
-  font-family:var(--mono);font-size:0.65rem;
+  font-family:var(--mono);font-size:0.63rem;
   color:var(--accent);
-  background:rgba(200,255,0,0.06);
+  background:rgba(200,255,0,0.05);
   border:1px solid rgba(200,255,0,0.12);
   padding:0.15rem 0.4rem;border-radius:2px;
 }
 
-/* ── SERVICES ── */
-.svc-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:1rem;
-}
+/* SERVICES */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 .svc-card{
   background:var(--bg2);border:1px solid var(--border);
   border-radius:8px;padding:1.8rem;
   transition:border-color 0.2s,transform 0.2s;
 }
-.svc-card:hover{border-color:rgba(200,255,0,0.25);transform:translateY(-3px)}
+.svc-card:hover{border-color:rgba(200,255,0,0.22);transform:translateY(-3px)}
 .svc-icon{
-  font-size:1.4rem;margin-bottom:1rem;
-  width:44px;height:44px;
-  background:var(--accent-dim);border-radius:6px;
-  display:flex;align-items:center;justify-content:center;
-  border:1px solid rgba(200,255,0,0.12);
+  font-size:1.3rem;margin-bottom:1rem;
+  width:42px;height:42px;background:var(--accent-dim);
+  border-radius:6px;display:flex;align-items:center;
+  justify-content:center;border:1px solid rgba(200,255,0,0.1);
 }
 .svc-name{
-  font-family:var(--display);font-size:0.95rem;
-  font-weight:700;color:var(--text);
-  margin-bottom:0.6rem;
+  font-family:var(--display);font-size:0.93rem;
+  font-weight:700;color:var(--text);margin-bottom:0.55rem;
 }
-.svc-desc{font-size:0.83rem;color:var(--muted2);line-height:1.7}
+.svc-desc{font-size:0.82rem;color:var(--muted2);line-height:1.7}
 
-/* ── EDUCATION ── */
-.edu-card{
-  background:var(--bg2);border:1px solid var(--border);
-  border-radius:8px;padding:1.8rem 2rem;
-  display:flex;align-items:center;
-  justify-content:space-between;gap:2rem;flex-wrap:wrap;
-}
-.edu-degree{
-  font-family:var(--display);font-size:1rem;
-  font-weight:700;color:var(--text);
-}
-.edu-school{font-size:0.85rem;color:var(--muted2);margin-top:0.3rem}
-.edu-yr{
-  font-family:var(--mono);font-size:0.75rem;
-  color:var(--accent);background:var(--accent-dim);
-  border:1px solid rgba(200,255,0,0.15);
-  padding:0.3rem 0.8rem;border-radius:3px;
-  white-space:nowrap;
-}
-
-/* ── CONTACT ── */
+/* CONTACT */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
-.contact-intro p{color:var(--muted2);line-height:1.8;margin-bottom:2rem;font-size:0.97rem}
-.c-links{display:flex;flex-direction:column;gap:0.7rem}
+.contact-intro p{color:var(--muted2);line-height:1.8;margin-bottom:2rem;font-size:0.96rem}
+.c-links{display:flex;flex-direction:column;gap:0.65rem}
 .c-link{
   display:flex;align-items:center;gap:1rem;
   background:var(--bg2);border:1px solid var(--border);
-  border-radius:6px;padding:0.9rem 1.1rem;
+  border-radius:6px;padding:0.85rem 1.1rem;
   text-decoration:none;color:var(--muted2);
-  font-size:0.875rem;transition:border-color 0.2s,color 0.2s;
+  font-size:0.865rem;transition:border-color 0.2s,color 0.2s;
 }
-.c-link:hover{border-color:rgba(200,255,0,0.3);color:var(--accent)}
-.c-link-ic{
-  font-size:1rem;width:32px;text-align:center;
-  flex-shrink:0;
-}
+.c-link:hover{border-color:rgba(200,255,0,0.28);color:var(--accent)}
+.c-link-ic{font-size:1rem;width:28px;text-align:center;flex-shrink:0}
 .form-grid{display:flex;flex-direction:column;gap:0.8rem}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem}
 .form-grid input,.form-grid textarea{
   background:var(--bg2);border:1px solid var(--border);
-  border-radius:6px;padding:0.85rem 1rem;
+  border-radius:6px;padding:0.82rem 1rem;
   color:var(--text);font-family:var(--font);
   font-size:0.875rem;outline:none;width:100%;
   transition:border-color 0.2s;
@@ -488,37 +432,28 @@ nav{
 .form-grid input::placeholder,.form-grid textarea::placeholder{color:var(--muted)}
 .form-grid textarea{min-height:120px;resize:vertical}
 
-/* ── FOOTER ── */
+/* DIVIDER */
+.full-divider{height:1px;background:var(--border);max-width:1100px;margin:0 auto}
+
+/* FOOTER */
 footer{
-  border-top:1px solid var(--border);
-  padding:2rem 3rem;
+  border-top:1px solid var(--border);padding:2rem 3rem;
   display:flex;align-items:center;justify-content:space-between;
 }
-.footer-left{
-  font-family:var(--mono);font-size:0.72rem;
-  color:var(--muted);letter-spacing:0.06em;
-}
-.footer-left span{color:var(--accent)}
-.footer-right{
-  font-family:var(--mono);font-size:0.68rem;
-  color:var(--muted);letter-spacing:0.08em;
-}
+.footer-l{font-family:var(--mono);font-size:0.7rem;color:var(--muted);letter-spacing:0.06em}
+.footer-l span{color:var(--accent)}
+.footer-r{font-family:var(--mono);font-size:0.68rem;color:var(--muted);letter-spacing:0.08em}
 
-/* ── DIVIDER ── */
-.full-divider{
-  height:1px;background:var(--border);
-  max-width:1100px;margin:0 auto;
-}
-
+/* RESPONSIVE */
 @media(max-width:900px){
   nav{padding:0 1.5rem}
   .nav-links{display:none}
   #hero{grid-template-columns:1fr}
-  .hero-photo-col{height:55vw;min-height:260px}
+  .hero-photo-col{height:60vw;min-height:280px}
   .hero-text-col{padding:2.5rem 1.5rem}
-  .hero-stats{grid-template-columns:repeat(2,1fr)}
   .about-grid{grid-template-columns:1fr}
-  .skills-outer .skill-row{grid-template-columns:1fr}
+  .value-grid{grid-template-columns:1fr 1fr}
+  .skill-row{grid-template-columns:1fr}
   .skill-cat{border-right:none;border-bottom:1px solid var(--border)}
   .exp-item{grid-template-columns:1fr}
   .exp-left{border-right:none;border-bottom:1px solid var(--border)}
@@ -554,14 +489,14 @@ footer{
     <span>Microservices</span><span>Kubernetes</span><span>Cassandra</span>
     <span>AWS</span><span>System Design</span><span>Kotlin</span>
     <span>GraphQL</span><span>Redis</span><span>Snowflake</span>
-    <span>Docker</span><span>gRPC</span><span>PySpark</span>
-    <span>Distributed Systems</span><span>Azure</span><span>Spring WebFlux</span>
+    <span>Docker</span><span>gRPC</span><span>Distributed Systems</span>
+    <span>Azure</span><span>Spring WebFlux</span><span>PySpark</span>
     <span>Java 21</span><span>Apache Kafka</span><span>Spring Boot</span>
     <span>Microservices</span><span>Kubernetes</span><span>Cassandra</span>
     <span>AWS</span><span>System Design</span><span>Kotlin</span>
     <span>GraphQL</span><span>Redis</span><span>Snowflake</span>
-    <span>Docker</span><span>gRPC</span><span>PySpark</span>
-    <span>Distributed Systems</span><span>Azure</span><span>Spring WebFlux</span>
+    <span>Docker</span><span>gRPC</span><span>Distributed Systems</span>
+    <span>Azure</span><span>Spring WebFlux</span><span>PySpark</span>
   </div>
 </div>
 
@@ -572,37 +507,25 @@ footer{
     <div class="hero-photo-overlay"></div>
   </div>
   <div class="hero-text-col">
-    <div class="hero-noise"></div>
     <div class="hero-status">
       <span class="status-dot"></span>
-      Available for opportunities
+      Open to senior &amp; leadership roles
     </div>
     <h1 class="hero-name">Sameer<br><em>Tiwari</em></h1>
-    <div class="hero-role">Backend Technical Lead</div>
+    <div class="hero-role">Engineering Manager &amp; Technical Lead</div>
     <p class="hero-tagline">
-      11 years designing distributed systems and high-throughput infrastructure — from Goldman Sachs trading engines running at sub-second latency to Target's 75M-user data pipelines.
+      A seasoned backend engineer and people leader with over a decade of experience building resilient, high-scale distributed systems — and the teams that maintain them.
     </p>
-    <div class="hero-stats">
-      <div class="stat">
-        <div class="stat-n">11<span>+</span></div>
-        <div class="stat-l">Years</div>
-      </div>
-      <div class="stat">
-        <div class="stat-n">6</div>
-        <div class="stat-l">Companies</div>
-      </div>
-      <div class="stat">
-        <div class="stat-n">75<span>M</span></div>
-        <div class="stat-l">Records</div>
-      </div>
-      <div class="stat">
-        <div class="stat-n">99<span>%</span></div>
-        <div class="stat-l">Reliability</div>
-      </div>
+    <div class="hero-pills">
+      <span class="h-pill accent">11+ Years Experience</span>
+      <span class="h-pill">Distributed Systems</span>
+      <span class="h-pill">Team Leadership</span>
+      <span class="h-pill">Java · Kafka · Microservices</span>
+      <span class="h-pill">Fintech · Retail · Supply Chain</span>
     </div>
     <div class="hero-actions">
       <a class="btn-acc" href="#contact">Get In Touch</a>
-      <a class="btn-ghost" href="#projects">View Work</a>
+      <a class="btn-ghost" href="#experience">View Experience</a>
     </div>
   </div>
 </section>
@@ -615,13 +538,34 @@ footer{
     <span class="sec-sub">Based in India</span>
   </div>
   <div class="about-grid">
-    <div class="about-body">
-      <p>I'm a Backend Technical Lead with over 11 years of experience designing and building scalable, distributed, and high-throughput systems using Java, Kafka, and microservices architectures.</p>
-      <p>My career spans financial services (Goldman Sachs, Barclays, HSBC), retail at scale (Target Corporation), warehouse automation (Blue Yonder), and healthcare — leading teams and platforms that handle millions of users and transactions daily.</p>
-      <p>I care deeply about system reliability, performance, and engineering culture. I've established testing frameworks that cut production defects by 15–25%, mentored engineers across multiple teams, and driven architectural decisions that have meaningfully improved throughput, latency, and uptime.</p>
-      <p>Outside of distributed systems, I stay current with Gen AI tooling — using Claude and GitHub Copilot to accelerate engineering workflows.</p>
+    <div>
+      <div class="about-body">
+        <p>I'm an Engineering Manager and Technical Lead with over 11 years of experience designing backend platforms that operate at the intersection of scale, reliability, and business impact. My career spans financial services, retail, healthcare, and supply chain — each domain demanding different trade-offs and teaching me how to make the right ones.</p>
+        <p>I've led teams across Goldman Sachs, Target Corporation, Barclays, and Blue Yonder — owning platforms from initial architecture through production, mentoring engineers at every level, and bridging the gap between product thinking and engineering execution.</p>
+        <p>My technical foundation is deep: distributed systems, event-driven architecture, cloud-native platforms, and API design. But what sets me apart is the ability to lead — setting engineering standards, driving cross-functional alignment, and building the kind of team culture where great work happens consistently.</p>
+        <p>I believe the best engineering comes from clarity of purpose, strong fundamentals, and genuine ownership. Those are the values I bring to every team I join.</p>
+      </div>
+
+      <div class="value-grid">
+        <div class="value-card">
+          <div class="value-icon">🏗️</div>
+          <div class="value-title">Systems Thinker</div>
+          <div class="value-desc">Designs for failure, scale, and evolution — not just the happy path.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">👥</div>
+          <div class="value-title">People Leader</div>
+          <div class="value-desc">Mentors engineers, drives design reviews, and builds high-ownership team cultures.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🎯</div>
+          <div class="value-title">Outcome Driven</div>
+          <div class="value-desc">Aligns engineering decisions to business objectives — not just technical elegance.</div>
+        </div>
+      </div>
     </div>
-    <div class="about-aside">
+
+    <div>
       <div class="info-block">
         <div class="info-block-head">// contact.json</div>
         <div class="info-row">
@@ -656,6 +600,13 @@ footer{
           <span class="info-val" style="color:var(--accent)">2010 – 2014</span>
         </div>
       </div>
+      <div class="info-block">
+        <div class="info-block-head">// domains.json</div>
+        <div class="info-row"><span class="info-key">domain</span><span class="info-val">Financial Services</span></div>
+        <div class="info-row"><span class="info-key">domain</span><span class="info-val">Retail &amp; E-Commerce</span></div>
+        <div class="info-row"><span class="info-key">domain</span><span class="info-val">Supply Chain</span></div>
+        <div class="info-row"><span class="info-key">domain</span><span class="info-val">Healthcare</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -667,42 +618,32 @@ footer{
   <div class="sec-header">
     <span class="sec-index">// 02</span>
     <h2 class="sec-title">Tech Stack</h2>
-    <span class="sec-sub">Hover to explore</span>
+    <span class="sec-sub">Core Competencies</span>
   </div>
   <div class="skills-outer">
     <div class="skill-row">
       <div class="skill-cat">Languages</div>
       <div class="skill-tags">
-        <span class="tag">Java 8–21</span>
-        <span class="tag">Kotlin</span>
-        <span class="tag">Python</span>
-        <span class="tag">SQL</span>
+        <span class="tag">Java 8–21</span><span class="tag">Kotlin</span>
+        <span class="tag">Python</span><span class="tag">SQL</span>
       </div>
     </div>
     <div class="skill-row">
       <div class="skill-cat">Frameworks</div>
       <div class="skill-tags">
-        <span class="tag">Spring Boot</span>
-        <span class="tag">Spring WebFlux</span>
-        <span class="tag">Micronaut</span>
-        <span class="tag">Vert.x</span>
-        <span class="tag">RxJava</span>
-        <span class="tag">JPA/Hibernate</span>
-        <span class="tag">Maven</span>
-        <span class="tag">Gradle</span>
+        <span class="tag">Spring Boot</span><span class="tag">Spring WebFlux</span>
+        <span class="tag">Micronaut</span><span class="tag">Vert.x</span>
+        <span class="tag">RxJava</span><span class="tag">JPA / Hibernate</span>
+        <span class="tag">Maven</span><span class="tag">Gradle</span>
       </div>
     </div>
     <div class="skill-row">
       <div class="skill-cat">Databases</div>
       <div class="skill-tags">
-        <span class="tag">Cassandra</span>
-        <span class="tag">PostgreSQL</span>
-        <span class="tag">MySQL</span>
-        <span class="tag">Redis</span>
-        <span class="tag">Snowflake</span>
-        <span class="tag">MongoDB</span>
-        <span class="tag">Elasticsearch</span>
-        <span class="tag">Sybase IQ</span>
+        <span class="tag">Cassandra</span><span class="tag">PostgreSQL</span>
+        <span class="tag">MySQL</span><span class="tag">Redis</span>
+        <span class="tag">Snowflake</span><span class="tag">MongoDB</span>
+        <span class="tag">Elasticsearch</span><span class="tag">Sybase IQ</span>
       </div>
     </div>
     <div class="skill-row">
@@ -716,49 +657,36 @@ footer{
     <div class="skill-row">
       <div class="skill-cat">Cloud &amp; DevOps</div>
       <div class="skill-tags">
-        <span class="tag">AWS</span>
-        <span class="tag">Azure</span>
-        <span class="tag">Docker</span>
-        <span class="tag">Kubernetes</span>
-        <span class="tag">Jenkins</span>
-        <span class="tag">GitHub Actions</span>
-        <span class="tag">ELK Stack</span>
-        <span class="tag">Prometheus</span>
+        <span class="tag">AWS</span><span class="tag">Azure</span>
+        <span class="tag">Docker</span><span class="tag">Kubernetes</span>
+        <span class="tag">Jenkins</span><span class="tag">GitHub Actions</span>
+        <span class="tag">ELK Stack</span><span class="tag">Prometheus</span>
         <span class="tag">Grafana</span>
       </div>
     </div>
     <div class="skill-row">
       <div class="skill-cat">APIs</div>
       <div class="skill-tags">
-        <span class="tag">REST</span>
-        <span class="tag">GraphQL</span>
-        <span class="tag">gRPC</span>
-        <span class="tag">API Design</span>
+        <span class="tag">REST</span><span class="tag">GraphQL</span>
+        <span class="tag">gRPC</span><span class="tag">API Design</span>
         <span class="tag">API Security</span>
       </div>
     </div>
     <div class="skill-row">
       <div class="skill-cat">Testing</div>
       <div class="skill-tags">
-        <span class="tag">JUnit</span>
-        <span class="tag">Mockito</span>
-        <span class="tag">Cucumber</span>
-        <span class="tag">JMeter</span>
-        <span class="tag">Postman</span>
-        <span class="tag">TDD</span>
-        <span class="tag">BDD</span>
+        <span class="tag">JUnit</span><span class="tag">Mockito</span>
+        <span class="tag">Cucumber</span><span class="tag">JMeter</span>
+        <span class="tag">Postman</span><span class="tag">TDD</span><span class="tag">BDD</span>
       </div>
     </div>
     <div class="skill-row">
-      <div class="skill-cat">Concepts</div>
+      <div class="skill-cat">Leadership</div>
       <div class="skill-tags">
-        <span class="tag">System Design</span>
-        <span class="tag">Distributed Systems</span>
-        <span class="tag">DSA</span>
-        <span class="tag">SOLID</span>
-        <span class="tag">Agile/Scrum</span>
-        <span class="tag">RCA</span>
-        <span class="tag">Debugging</span>
+        <span class="tag">System Design</span><span class="tag">Distributed Systems</span>
+        <span class="tag">SOLID Principles</span><span class="tag">Agile / Scrum</span>
+        <span class="tag">Mentorship</span><span class="tag">Design Reviews</span>
+        <span class="tag">Cross-team Collaboration</span>
       </div>
     </div>
   </div>
@@ -771,98 +699,98 @@ footer{
   <div class="sec-header">
     <span class="sec-index">// 03</span>
     <h2 class="sec-title">Experience</h2>
-    <span class="sec-sub">11 Years · 6 Companies</span>
+    <span class="sec-sub">11 Years Across Domains</span>
   </div>
   <div class="exp-list">
 
     <div class="exp-item">
       <div class="exp-left">
-        <div class="exp-period">Apr 2025<br>Mar 2026</div>
+        <div class="exp-period">Apr 2025 – Mar 2026</div>
         <div class="exp-co">Blue Yonder</div>
         <span class="exp-co-badge badge-supply">Supply Chain</span>
       </div>
       <div class="exp-right">
         <div class="exp-role">Technical Lead &amp; Project Manager</div>
         <ul class="exp-pts">
-          <li>Orchestrated ML-based slotting enhancements, boosting warehouse picking speed with a 15% throughput improvement across large-scale fulfillment centers.</li>
-          <li>Designed API-driven rules framework for item-location constraints — improving space utilization by 20% and reducing violations by 30%.</li>
-          <li>Partnered with product and engineering leadership to align technical solutions with business objectives at scale.</li>
+          <li>Led ML-based slotting enhancements that measurably improved warehouse picking speed and reduced labor costs across large-scale fulfillment operations.</li>
+          <li>Architected an API-driven rules framework for item-location constraints, enabling scalable, fault-tolerant handling of high-volume, low-latency warehouse workflows.</li>
+          <li>Partnered with product and engineering leadership to shape technical strategy and align delivery with business objectives.</li>
         </ul>
       </div>
     </div>
 
     <div class="exp-item">
       <div class="exp-left">
-        <div class="exp-period">Nov 2022<br>Apr 2025</div>
+        <div class="exp-period">Nov 2022 – Apr 2025</div>
         <div class="exp-co">Target Corporation</div>
         <span class="exp-co-badge badge-retail">Retail</span>
       </div>
       <div class="exp-right">
         <div class="exp-role">Senior Engineer</div>
         <ul class="exp-pts">
-          <li>Built Target's digital Lists & Registries platform — scalable APIs and event-driven microservices in Kotlin + Micronaut, serving millions of users in high-traffic, low-latency environments.</li>
-          <li>Directed large-scale PySpark ETL pipelines enabling high-performance processing of 75M+ user records.</li>
-          <li>Set engineering quality standards through design reviews, reducing production defects by 15% and increasing guest engagement by 20%.</li>
+          <li>Designed and built scalable APIs and event-driven microservices for Target's digital Lists &amp; Registries platform, supporting millions of concurrent users at low latency.</li>
+          <li>Directed large-scale ETL pipelines handling high-volume user data, enabling downstream analytics and personalization at scale.</li>
+          <li>Raised engineering quality standards through design reviews and active mentorship, reducing production defects and improving team velocity.</li>
         </ul>
       </div>
     </div>
 
     <div class="exp-item">
       <div class="exp-left">
-        <div class="exp-period">Mar 2021<br>Oct 2022</div>
+        <div class="exp-period">Mar 2021 – Oct 2022</div>
         <div class="exp-co">Publicis Sapient</div>
         <span class="exp-co-badge badge-fintech">Investment Banking</span>
       </div>
       <div class="exp-right">
-        <div class="exp-role">Senior Associate — Goldman Sachs</div>
+        <div class="exp-role">Senior Associate — Client: Goldman Sachs</div>
         <ul class="exp-pts">
-          <li>Architected high-availability FX and trading workflows — sub-second latency, 99.99% reliability, seamless global processing.</li>
-          <li>Established automated testing strategy using Cucumber, JUnit, and Mockito, increasing coverage by 25% and reducing production incidents by 20%.</li>
+          <li>Architected high-availability, fault-tolerant distributed systems supporting global FX and trading workflows with sub-second latency and enterprise-grade reliability.</li>
+          <li>Established a robust automated testing strategy that significantly increased coverage and reduced production incidents.</li>
         </ul>
       </div>
     </div>
 
     <div class="exp-item">
       <div class="exp-left">
-        <div class="exp-period">Aug 2019<br>Mar 2021</div>
+        <div class="exp-period">Aug 2019 – Mar 2021</div>
         <div class="exp-co">Apexon</div>
         <span class="exp-co-badge badge-health">Healthcare</span>
       </div>
       <div class="exp-right">
         <div class="exp-role">Senior Software Engineer</div>
         <ul class="exp-pts">
-          <li>Scaled AWS-based Spring Boot microservices to 99.95% availability supporting millions of requests.</li>
-          <li>Drove engineering excellence through mentorship, increasing team productivity by 20%.</li>
+          <li>Built and scaled cloud-based microservices on AWS, achieving high availability across mission-critical systems handling significant production traffic.</li>
+          <li>Mentored junior engineers, improving team productivity and upskilling capabilities across the delivery team.</li>
         </ul>
       </div>
     </div>
 
     <div class="exp-item">
       <div class="exp-left">
-        <div class="exp-period">Nov 2018<br>Jul 2019</div>
+        <div class="exp-period">Nov 2018 – Jul 2019</div>
         <div class="exp-co">Barclays</div>
         <span class="exp-co-badge badge-bank">Banking</span>
       </div>
       <div class="exp-right">
         <div class="exp-role">Developer — Barclaycard UK</div>
         <ul class="exp-pts">
-          <li>Built infrastructure for Barclaycard UK microservices, reducing MTTR by 35%.</li>
-          <li>Optimized high-traffic backend services, cutting server load by 30% and improving response latency by 25%.</li>
+          <li>Developed backend infrastructure for Barclaycard UK microservices, delivering meaningful reductions in service disruption recovery time.</li>
+          <li>Optimized high-traffic backend services, reducing server load and improving API response latency across customer-facing systems.</li>
         </ul>
       </div>
     </div>
 
     <div class="exp-item">
       <div class="exp-left">
-        <div class="exp-period">Jan 2015<br>Nov 2018</div>
+        <div class="exp-period">Jan 2015 – Nov 2018</div>
         <div class="exp-co">Infosys</div>
         <span class="exp-co-badge badge-ent">Enterprise</span>
       </div>
       <div class="exp-right">
         <div class="exp-role">Senior Systems Engineer</div>
         <ul class="exp-pts">
-          <li>Modernized J2EE and Spring enterprise applications for BFSI and manufacturing clients — HSBC and Toyota Motors.</li>
-          <li>Engaged directly with clients to gather requirements, provide updates, and drive issue resolution.</li>
+          <li>Modernized and maintained J2EE and Spring enterprise applications for global BFSI and manufacturing clients including HSBC and Toyota Motors.</li>
+          <li>Worked directly with client stakeholders to gather requirements, communicate progress, and resolve issues across complex enterprise environments.</li>
         </ul>
       </div>
     </div>
@@ -876,15 +804,15 @@ footer{
 <section class="section" id="projects">
   <div class="sec-header">
     <span class="sec-index">// 04</span>
-    <h2 class="sec-title">Projects</h2>
-    <span class="sec-sub">6 Featured</span>
+    <h2 class="sec-title">Featured Projects</h2>
+    <span class="sec-sub">Selected Work</span>
   </div>
   <div class="projects-grid">
     <div class="proj-card">
       <div class="proj-num">Project — 01</div>
       <div class="proj-name">Slotting Optimization (WMS)</div>
       <div class="proj-domain">Supply Chain / Warehouse</div>
-      <p class="proj-desc">ML-based slotting services reducing solver inputs and improving picking speed across large-scale fulfillment centers.</p>
+      <p class="proj-desc">ML-driven slotting system improving warehouse efficiency, item placement, and labor utilization at fulfillment scale.</p>
       <div class="proj-stack">
         <span class="stag">Java 21</span><span class="stag">Spring Boot</span>
         <span class="stag">FastAPI</span><span class="stag">Kafka</span>
@@ -895,7 +823,7 @@ footer{
       <div class="proj-num">Project — 02</div>
       <div class="proj-name">Lists &amp; Registries Platform</div>
       <div class="proj-domain">Retail / E-Commerce</div>
-      <p class="proj-desc">End-to-end platform for Target.com's shopping lists, wishlists, and gift registries supporting millions of concurrent users.</p>
+      <p class="proj-desc">End-to-end platform powering Target.com's shopping lists, wishlists, and gift registries — from architecture through production at consumer scale.</p>
       <div class="proj-stack">
         <span class="stag">Kotlin</span><span class="stag">Micronaut</span>
         <span class="stag">Kafka</span><span class="stag">Cassandra</span>
@@ -906,7 +834,7 @@ footer{
       <div class="proj-num">Project — 03</div>
       <div class="proj-name">Private Wealth Management</div>
       <div class="proj-domain">Investment Banking / FinTech</div>
-      <p class="proj-desc">Real-time order management for Goldman Sachs PWM — multi-asset trading across equities, bonds, and mutual funds at millions of transactions/day.</p>
+      <p class="proj-desc">Real-time order management platform for Goldman Sachs PWM — supporting multi-asset trading across equities, bonds, and mutual funds.</p>
       <div class="proj-stack">
         <span class="stag">Java 8</span><span class="stag">Kafka</span>
         <span class="stag">Vert.x</span><span class="stag">RxJava</span>
@@ -917,7 +845,7 @@ footer{
       <div class="proj-num">Project — 04</div>
       <div class="proj-name">OneTouch Reveal Portal</div>
       <div class="proj-domain">Healthcare</div>
-      <p class="proj-desc">Web app visualizing blood sugar levels for patients, delivering critical dietary and insulin insights — 40% uplift in user engagement.</p>
+      <p class="proj-desc">Patient-facing web application visualizing blood sugar data and surfacing actionable dietary and insulin insights, significantly improving engagement.</p>
       <div class="proj-stack">
         <span class="stag">Spring Boot</span><span class="stag">AWS S3</span>
         <span class="stag">EC2</span><span class="stag">DynamoDB</span>
@@ -928,7 +856,7 @@ footer{
       <div class="proj-num">Project — 05</div>
       <div class="proj-name">Cards API Factory</div>
       <div class="proj-domain">Banking / Payments</div>
-      <p class="proj-desc">Barclaycard UK payment cards APIs — end-to-end lifecycle, monitoring, and optimization. Reduced API response time by 20–30%.</p>
+      <p class="proj-desc">Barclaycard UK's API platform — full lifecycle ownership of payment card APIs, monitoring, and optimization across multiple consumer-facing digital channels.</p>
       <div class="proj-stack">
         <span class="stag">Spring Boot</span><span class="stag">REST APIs</span>
         <span class="stag">Docker</span><span class="stag">Kubernetes</span>
@@ -939,10 +867,10 @@ footer{
       <div class="proj-num">Project — 06</div>
       <div class="proj-name">Supplier Interface — Toyota</div>
       <div class="proj-domain">Manufacturing / Enterprise</div>
-      <p class="proj-desc">Streamlined prototype order workflows for Toyota Motors Europe — reduced processing time by 30% and improved invoicing efficiency by 20–25%.</p>
+      <p class="proj-desc">Prototype order workflow system for Toyota Motors Europe — streamlining coordination between suppliers, purchasing, and internal teams.</p>
       <div class="proj-stack">
         <span class="stag">Core Java</span><span class="stag">Spring</span>
-        <span class="stag">JSP/JSF</span><span class="stag">JDBC</span>
+        <span class="stag">JSP / JSF</span><span class="stag">JDBC</span>
         <span class="stag">Tomcat</span>
       </div>
     </div>
@@ -955,39 +883,39 @@ footer{
 <section class="section" id="services">
   <div class="sec-header">
     <span class="sec-index">// 05</span>
-    <h2 class="sec-title">Services</h2>
-    <span class="sec-sub">What I Offer</span>
+    <h2 class="sec-title">What I Bring</h2>
+    <span class="sec-sub">Areas of Strength</span>
   </div>
   <div class="svc-grid">
     <div class="svc-card">
-      <div class="svc-icon">⚙️</div>
+      <div class="svc-icon">🏗️</div>
       <div class="svc-name">Backend Architecture</div>
-      <p class="svc-desc">Designing scalable microservices, distributed systems, and high-throughput APIs that handle millions of requests with enterprise-grade reliability.</p>
+      <p class="svc-desc">Designing scalable microservices, distributed platforms, and high-throughput APIs that hold up under real production conditions.</p>
     </div>
     <div class="svc-card">
       <div class="svc-icon">⚡</div>
       <div class="svc-name">Event-Driven Systems</div>
-      <p class="svc-desc">Kafka-based streaming pipelines and event-driven architectures for real-time data processing at scale.</p>
+      <p class="svc-desc">Kafka-based streaming pipelines and event-driven architectures built for real-time data processing at enterprise scale.</p>
     </div>
     <div class="svc-card">
       <div class="svc-icon">☁️</div>
       <div class="svc-name">Cloud-Native Engineering</div>
-      <p class="svc-desc">Migrating and architecting systems on AWS and Azure using Docker, Kubernetes, and modern CI/CD practices.</p>
+      <p class="svc-desc">Architecting and delivering production systems on AWS and Azure using modern container and CI/CD practices.</p>
     </div>
     <div class="svc-card">
-      <div class="svc-icon">🔍</div>
-      <div class="svc-name">Performance Optimization</div>
-      <p class="svc-desc">Profiling databases, APIs, and services to eliminate bottlenecks — reducing latency and cutting infrastructure costs.</p>
+      <div class="svc-icon">👥</div>
+      <div class="svc-name">Engineering Leadership</div>
+      <p class="svc-desc">Leading engineering teams, setting technical direction, running design reviews, and developing engineers at every level.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🎯</div>
+      <div class="svc-name">Product Alignment</div>
+      <p class="svc-desc">Bridging product and engineering — translating business goals into technical decisions and communicating trade-offs clearly to stakeholders.</p>
     </div>
     <div class="svc-card">
       <div class="svc-icon">🧪</div>
       <div class="svc-name">Engineering Quality</div>
-      <p class="svc-desc">Building TDD/BDD culture, automated testing pipelines, and code review frameworks that reduce production incidents significantly.</p>
-    </div>
-    <div class="svc-card">
-      <div class="svc-icon">👥</div>
-      <div class="svc-name">Technical Leadership</div>
-      <p class="svc-desc">Leading engineering teams, driving design decisions, mentoring engineers, and bridging product and engineering at the executive level.</p>
+      <p class="svc-desc">Building TDD/BDD culture, automated testing standards, and code review processes that reduce incidents and sustain velocity.</p>
     </div>
   </div>
 </section>
@@ -998,28 +926,25 @@ footer{
 <section class="section" id="contact">
   <div class="sec-header">
     <span class="sec-index">// 06</span>
-    <h2 class="sec-title">Get In Touch</h2>
-    <span class="sec-sub">Open to Opportunities</span>
+    <h2 class="sec-title">Let's Connect</h2>
+    <span class="sec-sub">Open to Conversations</span>
   </div>
   <div class="contact-grid">
     <div class="contact-intro">
-      <p>I'm open to senior engineering roles, technical leadership positions, consulting engagements, and architecture advisory. Whether you're building a new platform or scaling an existing one — let's talk.</p>
+      <p>I'm actively exploring senior engineering and leadership opportunities — Engineering Manager, Technical Lead, Staff Engineer, or Principal Engineer roles where I can lead teams and drive meaningful impact at scale.</p>
+      <p>If you're building something ambitious and need someone who can lead both the technical vision and the people delivering it, I'd love to hear from you.</p>
       <div class="c-links">
         <a class="c-link" href="mailto:sameertiwari1474@gmail.com">
-          <span class="c-link-ic">✉️</span>
-          sameertiwari1474@gmail.com
+          <span class="c-link-ic">✉️</span>sameertiwari1474@gmail.com
         </a>
         <a class="c-link" href="tel:+918800675847">
-          <span class="c-link-ic">📱</span>
-          +91 8800675847
+          <span class="c-link-ic">📱</span>+91 8800675847
         </a>
         <a class="c-link" href="https://linkedin.com/in/sameertiwari1474" target="_blank">
-          <span class="c-link-ic">🔗</span>
-          linkedin.com/in/sameertiwari1474
+          <span class="c-link-ic">🔗</span>linkedin.com/in/sameertiwari1474
         </a>
         <a class="c-link" href="https://github.com/sameertiwari1447" target="_blank">
-          <span class="c-link-ic">💻</span>
-          github.com/sameertiwari1447
+          <span class="c-link-ic">💻</span>github.com/sameertiwari1447
         </a>
       </div>
     </div>
@@ -1028,8 +953,8 @@ footer{
         <input type="text" placeholder="Your Name"/>
         <input type="email" placeholder="Your Email"/>
       </div>
-      <input type="text" placeholder="Subject"/>
-      <textarea placeholder="Tell me about your project or opportunity..."></textarea>
+      <input type="text" placeholder="Company / Role"/>
+      <textarea placeholder="Tell me about the opportunity or how I can help..."></textarea>
       <a class="btn-acc" href="mailto:sameertiwari1474@gmail.com" style="text-align:center;display:block">Send Message</a>
     </div>
   </div>
@@ -1037,8 +962,8 @@ footer{
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-left">© 2026 <span>Sameer Tiwari</span> — Backend Technical Lead</div>
-  <div class="footer-right">Built with purpose · India</div>
+  <div class="footer-l">© 2026 <span>Sameer Tiwari</span> — Engineering Manager &amp; Technical Lead</div>
+  <div class="footer-r">Open to senior &amp; leadership roles · India</div>
 </footer>
 
 </body>
